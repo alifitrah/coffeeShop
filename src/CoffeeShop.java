@@ -16,7 +16,7 @@ public class CoffeeShop {
     private static final int HOT_COFFEE = 1;
     private static final int COLD_COFFEE = 2;
 
-    public CoffeeShop(String coffeeType, String size, double pricePerCup, int quantity) {
+    public CoffeeShop(String coffeeType, String size, double pricePerCup, int quantity, boolean isHot) {
         this.coffeeType = coffeeType;
         this.size = size;
         this.pricePerCup = pricePerCup;
@@ -65,6 +65,7 @@ public class CoffeeShop {
         System.out.println("Size: " + size);
         System.out.println("Price per cup: $" + String.format("%.2f", pricePerCup));
         System.out.println("Quantity: " + quantity);
+        System.out.println("Temperature: " + (isHot ? "Hot" : "Cold"));
         System.out.println("=====================");
     }
 
@@ -180,11 +181,20 @@ public class CoffeeShop {
         System.out.print("\nEnter quantity: ");
         int quantity = scanner.nextInt();
 
+        // Temperature selection with enhanced user experience
+        System.out.println("\nChoose Temperature:");
+        System.out.println("1. Hot  - Warm and comforting");
+        System.out.println("2. Cold  - Iced and refreshing");
+        System.out.print("Choose temperature (1-2): ");
+        int tempChoice = scanner.nextInt();
+
+        boolean isHot = (tempChoice == HOT_COFFEE);
+
         // Calculate price
         double price = calculateBasePrice(size, coffeeType);
 
         // Create order
-        CoffeeShop order = new CoffeeShop(coffeeType, size, price, quantity);
+        CoffeeShop order = new CoffeeShop(coffeeType, size, price, quantity, isHot);
 
         // Display order summary
         order.displayOrderInfo();
@@ -204,7 +214,8 @@ public class CoffeeShop {
         order.makeOrder();
         order.prepareCoffee();
 
-        System.out.println("\nThank you for your order! Enjoy your coffee!");
+        System.out.println("\nThank you for your order! Enjoy your " +
+                (isHot ? "hot" : "cold") + " " + coffeeType + "! ");
 
         scanner.close();
     }
