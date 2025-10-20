@@ -217,6 +217,8 @@ public class CoffeeShop {
         System.out.println("\nThank you for your order! Enjoy your " +
                 (isHot ? "hot" : "cold") + " " + coffeeType + "! ");
 
+        System.out.println("\n Make sure to come back again!");
+
         scanner.close();
     }
 }
