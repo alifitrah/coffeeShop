@@ -149,7 +149,12 @@ public class CoffeeShop {
         System.out.println("3. Americano - Strong and bold");
         System.out.println("4. Mocha - Chocolatey delight (+$1.00)");
         System.out.print("Choose your coffee (1-4): ");
-        int coffeeChoice = scanner.nextInt();
+        int coffeeChoice;
+        do {
+            coffeeChoice = scanner.nextInt();
+            if (coffeeChoice < 1 || coffeeChoice > 4)
+                System.out.println("Invalid choice. Please enter 1–4.");
+        } while (coffeeChoice < 1 || coffeeChoice > 4);
         scanner.nextLine(); // consume newline
 
         String coffeeType = "";
@@ -167,7 +172,13 @@ public class CoffeeShop {
         System.out.println("2. Medium - $4.00");
         System.out.println("3. Large - $5.00");
         System.out.print("Choose size (1-3): ");
-        int sizeChoice = scanner.nextInt();
+        int sizeChoice;
+        do {
+            sizeChoice = scanner.nextInt();
+            if (sizeChoice < 1 || sizeChoice > 3)
+                System.out.println("Invalid choice. Please enter 1–3.");
+        } while (sizeChoice < 1 || sizeChoice > 3);
+
 
         String size = "";
         switch (sizeChoice) {
